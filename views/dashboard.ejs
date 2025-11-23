@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/js/estilos.css" />
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <%- include('templates/navbar') %>
+
+    <main class="contenedor dashboard-container" role="main" aria-label="Dashboard">
+
+      <!-- Título principal -->
+      <h1 class="dashboard-title">📊 Dashboard - Progreso General</h1>
+
+      <!-- Estadísticas -->
+      <section aria-labelledby="estadisticas-title" class="stats-grid" role="region">
+        <article class="stat-card stat-default" tabindex="0" aria-label="Total de tareas">
+          <h3><%= estadisticas.totalTareas %></h3>
+          <p>Total de Tareas</p>
+        </article>
+
+        <article class="stat-card stat-pendientes" tabindex="0" aria-label="Tareas pendientes">
+          <h3><%= estadisticas.pendientes %></h3>
+          <p>⏳ Pendientes</p>
+        </article>
+
+        <article class="stat-card stat-completadas" tabindex="0" aria-label="Tareas completadas">
+          <h3><%= estadisticas.completadas %></h3>
+          <p>✅ Completadas</p>
+        </article>
+
+        <article class="stat-card stat-vencidas" tabindex="0" aria-label="Tareas vencidas">
+          <h3><%= estadisticas.vencidas %></h3>
+          <p>⚠️ Vencidas</p>
+        </article>
+      </section>
+
+      <!-- Tareas recientes -->
+      <section aria-labelledby="tareas-recientes-title" class="table-card" role="region" style="margin-top: 3rem;">
+        <h2 id="tareas-recientes-title" class="dashboard-subtitle">📋 Tareas Recientes</h2>
+
+        <% if (tareas.length === 0) { %>
+          <p style="text-align:center; color:#666; padding: 2rem 0;">No hay tareas recientes disponibles.</p>
+        <% } else { %>
+          <table class="modern-table" role="table" aria-describedby="tareas-recientes-title">
+            <thead>
+              <tr>
+                <th scope="col">Título</th>
+                <th scope="col">Empleado</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Fecha Límite</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% tareas.slice(0, 10).forEach(tarea => { %>
+                <tr>
+                  <td><%= tarea.titulo %></td>
+                  <td><%= tarea.asignado?.nombre || 'Sin asignar' %></td>
+                  <td>
+                    <span class="badge badge-<%= tarea.estado %>" aria-label="Estado: <%= tarea.estado %>">
+                      <%= tarea.estado.charAt(0).toUpperCase() + tarea.estado.slice(1) %>
+                    </span>
+                  </td>
+                  <td><%= new Date(tarea.fechaLimite).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }) %></td>
+                  <td>
+                    <a href="/admin/tareas/<%= tarea._id %>/editar" class="btn btn-sm btn-secondary" aria-label="Editar tarea <%= tarea.titulo %>">
+                      ✏️ Editar
+                    </a>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    © 2025 - Gestor Laboral de Tareas
+  </footer>
+</body>
+
+</html>

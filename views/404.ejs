@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= titulo %>
+    </title>
+    <link rel="stylesheet" href="/js/estilos.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <%- include('templates/navbar') %>
+
+            <div class="contenedor">
+                <div style="text-align: center; padding: 60px 20px;">
+                    <h1 style="font-size: 72px; color: #667eea;">404</h1>
+                    <h2 style="color: #333; margin: 20px 0;">Página no encontrada</h2>
+                    <p style="color: #666; margin-bottom: 30px;">La página que buscas no existe.</p>
+                    <a href="/" class="btn btn-primary">Volver al inicio</a>
+                </div>
+            </div>
+    </div>
+
+    <footer class="footer">
+        © 2025 - Gestor Laboral de Tareas
+    </footer>
+</body>
+
+</html>

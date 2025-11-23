@@ -1,0 +1,47 @@
+<nav class="navbar">
+  <div class="nav-container">
+
+    <!-- Marca -->
+    <a href="/" class="nav-brand">📋 Gestor de Tareas</a>
+
+    <!-- Menú -->
+    <div class="nav-menu">
+
+      <% if (usuario) { %>
+
+        <!-- Links según rol -->
+        <div class="nav-links">
+          <% if (usuario.rol === 'administrador') { %>
+            <a href="/admin/dashboard" class="nav-link">🏠 Dashboard</a>
+            <a href="/admin/tareas" class="nav-link">📋 Tareas</a>
+            <a href="/admin/empleados" class="nav-link">👥 Empleados</a>
+          <% } else if (usuario.rol === 'empleado') { %>
+            <a href="/empleado/mis-tareas" class="nav-link">📋 Mis Tareas</a>
+          <% } %>
+          <a href="/perfil" class="nav-link">⚙️ Perfil</a>
+        </div>
+
+        <!-- Usuario + foto + logout -->
+        <div class="nav-user-area">
+          <span class="nav-user">
+            <% if (usuario.fotoPerfil) { %>
+              <img src="<%= usuario.fotoPerfil %>" alt="Foto de <%= usuario.nombre %>" class="nav-user-avatar" />
+            <% } else { %>
+              <span class="nav-user-avatar-placeholder">👤</span>
+            <% } %>
+            <span class="nav-username"><%= usuario.nombre %></span>
+          </span>
+          <a href="/logout" class="nav-link nav-logout">🚪 Cerrar Sesión</a>
+        </div>
+
+      <% } else { %>
+        <div class="nav-links-guest">
+          <a href="/login" class="nav-link">🔐 Iniciar Sesión</a>
+          <a href="/registro" class="nav-link nav-register">✨ Registrarse</a>
+        </div>
+      <% } %>
+
+    </div>
+
+  </div>
+</nav>

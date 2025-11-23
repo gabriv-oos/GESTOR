@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/js/estilos.css" />
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <%- include('templates/navbar') %>
+
+    <div class="contenedor tareas-container">
+
+      <h1 class="section-title">📄 Listado de Tareas</h1>
+
+      <!-- Botón para crear nueva tarea -->
+      <a href="/admin/tareas/nueva" class="btn btn-primary">➕ Crear Nueva Tarea</a>
+
+      <table class="tareas-table">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Empleado</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if (tareas.length > 0) { %>
+            <% tareas.forEach(t => { %>
+              <tr>
+                <td><%= t.titulo %></td>
+                <td><%= t.descripcion %></td>
+                <td><%= t.asignado?.nombre || "Sin asignar" %></td>
+                <td>
+                  <span class="estado-badge estado-<%= t.estado %>">
+                    <%= t.estado %>
+                  </span>
+                </td>
+                <td class="acciones">
+                  <a href="/admin/tareas/<%= t._id %>/editar" class="btn btn-sm btn-secondary">Editar</a>
+                  <form method="POST" action="/admin/tareas/<%= t._id %>/eliminar" class="form-inline" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar tarea?')">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="5" class="sin-tareas">No hay tareas disponibles</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <footer class="footer">© 2025 - Gestor Laboral de Tareas</footer>
+</body>
+
+</html>

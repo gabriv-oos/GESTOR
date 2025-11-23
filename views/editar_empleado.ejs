@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= titulo %>
+  </title>
+  <link rel="stylesheet" href="/js/estilos.css">
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <%- include('templates/navbar') %>
+
+      <div class="contenedor">
+        <h1>Editar Empleado</h1>
+
+        <form method="POST" action="/admin/empleados/<%= empleado._id %>/editar" class="formulario">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" name="nombre" value="<%= empleado.nombre %>" required>
+          </div>
+          <div class="form-group">
+            <label>Puesto</label>
+            <input type="text" name="puesto" value="<%= empleado.puesto %>">
+          </div>
+          <div class="botones">
+            <button type="submit" class="btn btn-primary">Actualizar</button>
+            <a href="/admin/empleados" class="btn btn-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+  </div>
+
+  <footer class="footer">
+    © 2025 - Gestor Laboral de Tareas
+  </footer>
+</body>
+
+</html>

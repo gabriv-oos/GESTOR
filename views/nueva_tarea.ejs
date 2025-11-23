@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/js/estilos.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <%- include('templates/navbar') %>
+
+    <div class="contenedor">
+      <h1>Nueva Tarea</h1>
+
+      <form method="POST" action="/admin/tareas/nueva" class="formulario">
+        <div class="form-group">
+          <label>Título</label>
+          <input type="text" name="titulo" required>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea name="descripcion" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha Límite</label>
+          <input type="date" name="fechaLimite" required>
+        </div>
+
+        <div class="form-group">
+          <label>Asignar a:</label>
+          <select name="asignado" required>
+            <option value="">Selecciona un empleado</option>
+            <% empleados.forEach(e => { %>
+              <option value="<%= e._id %>"><%= e.nombre %> - <%= e.puesto %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="botones">
+          <button type="submit" class="btn btn-success">Guardar</button>
+          <a href="/admin/tareas" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    © 2025 - Gestor Laboral de Tareas
+  </footer>
+</body>
+</html>

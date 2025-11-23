@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/js/estilos.css" />
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <%- include('templates/navbar') %>
+
+    <div class="contenedor empleados-container">
+
+      <h1 class="section-title">👥 Gestión de Empleados</h1>
+
+      <div class="grid-empleados">
+
+        <div class="card form-card formulario-agregar-empleado" style="text-align: center; padding: 2rem;">
+          <h2 class="card-title" style="margin-bottom: 0.5rem;">Agregar Nuevo Empleado</h2>
+          <p style="color: #555; font-size: 0.95rem; margin-bottom: 1.5rem;">
+            Presiona el botón para ir a la ventana de registro y crear un empleado nuevo.
+          </p>
+          <form method="GET" action="/admin/empleados/nuevo" style="display: inline-block;">
+            <input type="hidden" name="volver" value="/admin/empleados" />
+            <button type="submit" class="btn btn-purple" style="padding: 12px 30px; font-weight: 700;">
+              ➕ Agregar Empleado
+            </button>
+          </form>
+          
+
+          </form>
+        </div>
+
+        <div class="card table-card">
+          <h2 class="card-title">Lista de Empleados</h2>
+
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Puesto</th>
+                <th>Tipo</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% empleados.forEach(emp => { %>
+                <tr>
+                  <td><%= emp.nombre %></td>
+                  <td><%= emp.puesto %></td>
+                  <td><span class="badge badge-rol"><%= emp.tipo %></span></td>
+
+                  <td class="acciones-col">
+                    <a href="/admin/empleados/<%= emp._id %>/editar" class="btn btn-sm btn-secondary">✏️ Editar</a>
+
+                    <form method="POST" action="/admin/empleados/<%= emp._id %>/eliminar" style="display:inline;">
+                      <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Borrar empleado?')">
+                        🗑️ Borrar
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    © 2025 - Gestor Laboral de Tareas
+  </footer>
+</body>
+
+</html>
